@@ -1,0 +1,35 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+vrenv/
+env/
+
+# Downloaded media
+downloads/
+**/downloads/
+
+# ChromaDB local database
+RAG_VA_vector_db/
+
+# Temporary and test artifacts
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and editor files
+.vscode/
+.idea/

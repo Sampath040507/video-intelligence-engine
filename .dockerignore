@@ -1,0 +1,48 @@
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+chroma_py313_env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+.gitignore
+
+# ChromaDB local database
+RAG_VA_vector_db/
+
+# Downloaded audio/video and temporary files
+downloads/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python tooling caches
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Old dependency files
+requirements_old.txt

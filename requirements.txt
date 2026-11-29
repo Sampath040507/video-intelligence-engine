@@ -1,0 +1,64 @@
+# ── AI Meeting Assistant ── requirements.txt ──────────────────────────────────
+#
+# PYTHON VERSION:
+# Python 3.13.0 (64-bit) — recommended and tested.
+# Python 3.13.x is the preferred version for this project.
+#
+# INSTALLATION:
+# python -m pip install -r requirements.txt
+#
+# IMPORTANT:
+# FFmpeg must be installed separately and added to system PATH.
+# ffmpeg-python is only a Python wrapper; it does not install FFmpeg.
+#
+# PyTorch installation may require a platform-specific wheel.
+# The versions below target the tested CPU environment.
+
+# ── Audio / Video acquisition ─────────────────────────────────────────────────
+yt-dlp==2026.11.23              # Download audio from YouTube URLs
+pydub==0.25.1                   # Audio manipulation and format conversion
+ffmpeg-python==0.2.0            # FFmpeg Python bindings
+audioop-lts==0.2.2              # audioop compatibility for Python 3.13
+
+# ── Speech-to-Text (Whisper API and Local Whisper) ────────────────────────────
+openai                          # OpenAI API client (Whisper API and LLM)
+openai-whisper                  # Local Whisper speech recognition
+torch                           # PyTorch backend for local Whisper
+torchaudio                      # Audio utilities for PyTorch
+
+# ── Translation (Hindi → English) ─────────────────────────────────────────────
+deep-translator==1.11.4         # Translation wrapper
+beautifulsoup4==4.15.0          # HTML parsing used by translation utilities
+
+# ── LLM Orchestration — LangChain LCEL + OpenAI ───────────────────────────────
+langchain==1.5.2                # Main LangChain framework
+langchain-core==1.8.4           # Core LangChain abstractions
+langchain-community==0.4.2      # Community integrations
+langchain-openai==1.8.5         # OpenAI integration
+langchain-text-splitters==1.1.3 # Text splitting utilities
+
+# ── RAG Pipeline — ChromaDB ───────────────────────────────────────────────────
+chromadb==1.5.9                 # Local vector database
+langchain-chroma==1.2.0         # LangChain ↔ ChromaDB integration
+numpy==2.5.5                   # Numerical computing and vector operations
+tiktoken==0.14.0               # Tokenization
+
+# ── Hugging Face Embeddings ───────────────────────────────────────────────────
+sentence-transformers==6.3.0    # Sentence embeddings
+langchain-huggingface==1.3.0    # LangChain ↔ Hugging Face integration
+huggingface-hub==2.4.0          # Hugging Face model downloads
+transformers==5.24.1            # Transformer models
+
+# ── Streamlit UI ──────────────────────────────────────────────────────────────
+streamlit==1.67.0               # Web application framework
+streamlit-extras==1.6.0         # Additional Streamlit components
+watchdog==7.1.1                 # File-change watcher
+
+# ── PDF & TXT Export ──────────────────────────────────────────────────────────
+reportlab==5.1.2                # PDF generation
+fpdf2==2.9.0                    # Alternative PDF generation library
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv==1.2.4            # Load environment variables from .env
+tqdm==4.70.1                    # Progress bars
+requests==2.34.2                # HTTP requests
