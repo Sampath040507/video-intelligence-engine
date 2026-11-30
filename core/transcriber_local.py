@@ -1,8 +1,7 @@
 import whisper
 import os
 
-WHISPER_MODEL_OPENAI = os.getenv("WHISPER_MODEL", "small") #here second parameter is DEFAULT VALUE
-#here LHS is just a variable name - u can use any case but uppercase for configuration variables makes your code more understandable 
+WHISPER_MODEL_OPENAI = os.getenv("WHISPER_MODEL", "small")
 
 _model = None
 
@@ -15,7 +14,7 @@ def model_load():
         print("Whisper model loaded.")
     return _model
 
-#if you want to work on code more and logic is to have user choosing the task
+# USER-SELECTABLE TRANSCRIPTION OR TRANSLATION TASK:
 # def transcribe_chunk(chunk_path: str, flag:bool = False) ->str:
 #     model = model_load()
 #     perf = "translate" if flag else "transcribe" #ternary operator
@@ -32,7 +31,7 @@ def model_load():
 #     return full_transcript
 
 
-#when task is translate always:
+# TRANSLATION-ONLY IMPLEMENTATION:
 def transcribe_chunk(chunk_path: str) -> str:
     model = model_load()
     result = model.transcribe(chunk_path, task="translate")
