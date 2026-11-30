@@ -416,18 +416,3 @@ The collection name and persistence directory are defined in `core/vector_store.
 - **Deployment:** Explore cloud deployment and scalable infrastructure for larger workloads.
 
 ---
-
-## License
-
-This project is intended for learning, experimentation, and further development of AI-powered video and meeting assistant applications.
-</text>
-
-### A few accuracy notes I deliberately incorporated
-
-- <text weight="medium">I did not describe the translation stage as entirely absent.</text> Your current `transcriber_api.py` calls `client.audio.translations.create()`, and the local Whisper implementation uses `task="translate"`. So English translation is already occurring through those implementations. What is not implemented is a separate, configurable language-specific translation stage such as a dedicated Sarvam-based pipeline.
-- <text weight="medium">`extractor_updated.py` is presented as the more scalable alternative</text> for lengthy transcripts, not as universally better in every situation.
-- <text weight="medium">The RAG pipeline is described as transcript-grounded question answering</text>, not as a guarantee that every answer is factually correct.
-- <text weight="medium">The README doesn't claim that local Whisper is necessarily better, cheaper, or faster.</text> The choice is based on resource availability and requirements.
-- <text weight="medium">I included Docker as a technology</text>, but the Getting Started section uses the Python and Streamlit setup, which is easier for someone exploring your repository. Docker instructions could be added separately if you want to make Docker deployment a prominent feature.
-
-<text color="success" weight="medium">My recommendation: use this version.</text> It presents the project as a progressively developed application, explains the alternatives in your code, and separates what is implemented from what you intend to improve.
