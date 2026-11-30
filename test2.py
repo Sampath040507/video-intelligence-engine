@@ -1,5 +1,5 @@
-from dotenv import load_dotenv
-load_dotenv()   # MUST be before any core/ imports
+from dotenv import load_dotenv # MUST be before any core/ imports
+load_dotenv()   
 
 from utils.audio_processor import process_input
 from core.transcriber_api import transcribe_all
@@ -8,7 +8,6 @@ from core.extractor import extract_action_items, extract_key_decisions, extract_
 
 
 source = "https://www.youtube.com/watch?v=XwaGW-x7hS0"
-# language = "english"   # "english" → Whisper, "hinglish" → Sarvam #this line is useful if used sarvam api in extractor_api or extractor_local .py files and also u should pass it as a parameter to transcribe_all function and use it for certain functionality.
 
 chunks = process_input(source)
 transcript = transcribe_all(chunks)
