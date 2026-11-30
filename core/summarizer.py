@@ -9,7 +9,7 @@ load_dotenv()
 model = ChatOpenAI(model="gpt-6-luna")
 parser = StrOutputParser()
 
-#this was designed so that model won't face the context window problem otherwise sending entire transcipt of a long audio file to model will be a problem ryt.
+# This approach helps prevent context-window limitations by avoiding the need to send the entire transcript of a lengthy audio recording to the model in a single request.
 def split_transcript(transcript:str)->list:
     splitter = RecursiveCharacterTextSplitter(chunk_size= 3000, chunk_overlap=100)
     return splitter.split_text(transcript)
