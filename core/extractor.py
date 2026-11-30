@@ -10,8 +10,7 @@ load_dotenv()
 model = ChatOpenAI(model="gpt-6-luna")
 parser = StrOutputParser()
 
-#if u want to add chunking of transcript using text splitters rather than sending full transcript inorder to save context window for model
-
+# Transcript chunking using text splitters can also be implemented to reduce context-window usage when processing lengthy transcripts, rather than sending the entire transcript to the model in a single request. This approach is implemented in extractor_updated.py.
 def build_chain(system_prompt : str):
     temp = ChatPromptTemplate.from_messages([
         ("system", system_prompt),
@@ -47,4 +46,3 @@ def extract_questions(transcript: str) -> str:
         "If none found say 'No open questions found.'"
     )
     return chain.invoke({"text": transcript})
-
