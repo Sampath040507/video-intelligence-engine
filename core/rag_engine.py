@@ -1,7 +1,7 @@
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 load_dotenv()
-from core.vector_store import build_vector_store, load_vector_store, get_retriever #core. was necessary because its not just only this rag_engine file uses vector_store module but bigger picture is that we can have another module which is in diff package can call or use this rag_engine module - which is main.py
+from core.vector_store import build_vector_store, load_vector_store, get_retriever  # Import from the core package to enable reuse across modules.
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda, RunnablePassthrough
@@ -36,8 +36,7 @@ def build_rag_chain(transcript: str):
     )
     rag_chain = (
         {"context": retriever | RunnableLambda(format_docs), "question": RunnablePassthrough()} | prompt | model | parser
-    )#RunnablePassthrough because here we are returning rag_chain not invoking it right here. so when we r going to use rag chain else where we need not bother to pass context since context is already been delt with here and what is left when passing while invoking is jsut question so...passthrough.
-
+    )# RunnablePassthrough forwards the incoming question while the retriever independently handles context retrieval, allowing the chain to be invoked with only the question.
     return rag_chain
 
 
